@@ -1,0 +1,6 @@
+import duckdb
+import pandas as pd
+
+df = duckdb.query("SELECT * FROM 'data/warehouse/orders/*.parquet'").to_df()
+print("Total events in warehouse:", len(df))
+print(df.head())

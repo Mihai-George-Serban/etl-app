@@ -1,0 +1,10 @@
+{
+  "name": "realtime-cdc-spark-etl",
+  "version": "1.0.0",
+  "scripts": {
+    "start:infra": "docker compose up -d",
+    "stop:infra": "docker compose down",
+    "seed": "python seed/seed_db.py --host 127.0.0.1 --user postgres --password postgres --rate 2",
+    "register:connector": "curl -X POST -H \"Content-Type: application/json\" --data @connectors/postgres-debezium.json http://localhost:8083/connectors"
+  }
+}
